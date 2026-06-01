@@ -1,0 +1,92 @@
+# =====================================================================
+# SUBPROCESOS (PUNTOS D y E)
+# =====================================================================
+def calcular_proyecciones(A, B):
+    max_crecimiento = 0
+    pais_mayor_crecimiento = 0
+    factor_5_anos = 1.28008
+    
+    for i in range(30):
+        costo_actual_pais = 0
+        for j in range(5):
+            costo_actual_pais = costo_actual_pais + (A[i][j] * B[i])
+            
+        costo_futuro_pais = costo_actual_pais * factor_5_anos
+        crecimiento_absoluto = costo_futuro_pais - costo_actual_pais
+        
+        if crecimiento_absoluto > max_crecimiento:
+            max_crecimiento = crecimiento_absoluto
+            pais_mayor_crecimiento = i + 1
+            
+    print("d. Pais con mayor crecimiento: Pais", pais_mayor_crecimiento, "Aumento: $", max_crecimiento)
+
+
+def identificar_anomalias(A, empleados_total_empresa):
+    promedio = empleados_total_empresa / 150
+    umbral_alto = promedio * 1.5
+    umbral_bajo = promedio * 0.5
+    
+    print("e. Reporte de Anomalias:")
+    for i in range(30):
+        for j in range(5):
+            if A[i][j] > umbral_alto:
+                print("   Anomalia alta pais", i + 1, "Almacen", j + 1, "Tiene:", A[i][j])
+            if A[i][j] < umbral_bajo:
+                print("   Anomalia baja pais", i + 1, "Almacen", j + 1, "Tiene:", A[i][j])
+
+
+# =====================================================================
+# ALGORITMO PRINCIPAL (Estructuras al inicio)
+# =====================================================================
+
+# 1. CREACIÓN DE MATRICES Y VARIABLES (Arriba del todo)
+A = [[20.0 for _ in range(5)] for _ in range(30)]
+B = [1000.0 for _ in range(30)]
+
+nomina_almacen = [0.0, 0.0, 0.0, 0.0, 0.0]
+empleados_almacen = [0.0, 0.0, 0.0, 0.0, 0.0]
+
+nomina_total_empresa = 0
+empleados_total_empresa = 0
+
+# 2. Modificaciones manuales de datos específicos
+B[13] = 4500.0      # Pais 14
+A[3][1] = 2.0       # Pais 4, Almacen 2
+A[7][2] = 65.0      # Pais 8, Almacen 3
+
+# 3. Procesamiento principal (Ciclos para calcular totales)
+for j in range(5):
+    for i in range(30):
+        costo_actual = A[i][j] * B[i]
+        
+        nomina_almacen[j] = nomina_almacen[j] + costo_actual
+        empleados_almacen[j] = empleados_almacen[j] + A[i][j]
+        
+        nomina_total_empresa = nomina_total_empresa + costo_actual
+        empleados_total_empresa = empleados_total_empresa + A[i][j]
+
+# 4. Evaluación de máximos y mínimos
+max_nomina = nomina_almacen[0]
+tipo_max = 0
+min_nomina = nomina_almacen[0]
+tipo_min = 0
+
+for k in range(5):
+    if nomina_almacen[k] > max_nomina:
+        max_nomina = nomina_almacen[k]
+        tipo_max = k
+    if nomina_almacen[k] < min_nomina:
+        min_nomina = nomina_almacen[k]
+        tipo_min = k
+
+empleados_max = empleados_almacen[tipo_max]
+empleados_min = empleados_almacen[tipo_min]
+
+# 5. Impresión de resultados en pantalla
+print("a. Almacen mas costoso: Tipo", tipo_max + 1, "Nomina: $", max_nomina, "Empleados:", empleados_max)
+print("b. Almacen mas economico: Tipo", tipo_min + 1, "Nomina: $", min_nomina, "Empleados:", empleados_min)
+print("c. Total nomina empresa: $", nomina_total_empresa, "Total empleados:", empleados_total_empresa)
+
+# 6. Ejecución de los subprocesos de análisis
+calcular_proyecciones(A, B)
+identificar_anomalias(A, empleados_total_empresa)
